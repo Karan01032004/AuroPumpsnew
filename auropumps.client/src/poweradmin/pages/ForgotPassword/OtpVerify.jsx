@@ -17,12 +17,12 @@ const OtpVerify = () => {
                     className="w-full max-w-md rounded-md px-8 py-10 shadow-xl
                     bg-white dark:bg-slate-800"
                 >
-                    <h2
+                    <h1
                         className="text-center text-2xl font-medium mb-2
                         text-blue-800 dark:text-white"
                     >
                         Enter OTP
-                    </h2>
+                    </h1>
 
                     <p className="text-center text-sm text-gray-500 dark:text-gray-400 mb-6">
                         OTP sent to your email

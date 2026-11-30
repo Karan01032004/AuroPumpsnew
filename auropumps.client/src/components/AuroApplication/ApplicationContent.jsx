@@ -176,8 +176,6 @@ function ApplicationContent({
 
         <div className="space-y-10">
             
-                
-            
             <div className="flex justify-end mb-5">
                 <button
                     onClick={() => navigate("/industrial-pump-applications")}
@@ -294,8 +292,37 @@ function ApplicationContent({
             </section>
 
             {/* PRODUCT MAP PIPELINE */}
-            {applicationProducts.map(product => {
-                const isVideoProduct = product.image?.toLowerCase().endsWith(".mp4");
+
+                {
+                    applicationProducts.map(product => {
+                        const isVideoPath = (path = "") =>
+                            /\.(mp4|webm|ogg|mov|m4v)(?:$|[?#])/i.test(path);
+
+                        const mediaList = [product.image, product.image2].filter(Boolean);
+
+                        // Prefer video if either image field contains a video
+                        const displayMedia =
+                            mediaList.find((media) => isVideoPath(media)) ||
+                            mediaList[0];
+
+                        const isVideoProduct = isVideoPath(displayMedia);
+
+                        const mediaUrl = displayMedia
+                            ? /^https?:\/\//i.test(displayMedia)
+                                ? displayMedia
+                                : `${IMAGE_BASE_URL.replace(/\/$/, "")}/${displayMedia.replace(/^\/+/, "")}`
+                            : "";
+
+                        const posterMedia = mediaList.find(
+                            (media) => media !== displayMedia && !isVideoPath(media)
+                        );
+
+                        const posterUrl = posterMedia
+                            ? /^https?:\/\//i.test(posterMedia)
+                                ? posterMedia
+                                : `${IMAGE_BASE_URL.replace(/\/$/, "")}/${posterMedia.replace(/^\/+/, "")}`
+                            : "";
+
 
                 return (
                     <section
@@ -335,19 +362,41 @@ function ApplicationContent({
                                 <div className="xl:sticky xl:self-start" style={{ top: '6rem' }}>
                                     <div className={isVideoProduct ? "" : "rounded-xl border border-slate-200 bg-white shadow-sm"}>
                                         <div className={isVideoProduct ? "p-0" : "bg-gradient-to-br from-white via-[#F7F5FF] to-[#EEF4FF] p-4 rounded-[20px] min-h-[300px] flex items-center justify-center"}>
+
                                             {isVideoProduct ? (
+
                                                 <video
-                                                    src={product.image}
+                                                    key={mediaUrl}
+                                                    src={mediaUrl}
+                                                    poster={posterUrl || undefined}
                                                     className="block h-full max-h-[520px] w-full bg-white object-contain rounded-xl border border-slate-200 shadow-sm"
-                                                     autoPlay muted loop playsInline
+                                                    autoPlay
+                                                    muted
+                                                    loop
+                                                    playsInline
+                                                    preload="auto"
+                                                    onLoadedData={(e) => {
+                                                        e.currentTarget.play().catch((err) => {
+                                                            console.warn("Video autoplay failed:", mediaUrl, err);
+                                                        });
+                                                    }}
+                                                    onError={(e) => {
+                                                        console.error(
+                                                            "Application product video failed:",
+                                                            mediaUrl,
+                                                            e.currentTarget.error
+                                                        );
+                                                    }}
                                                 />
+
                                             ) : (
                                                 <img
-                                                    src={product.image}
+                                                    src={mediaUrl}
                                                     alt={product.name}
                                                     className="w-full object-contain max-h-[520px]"
                                                 />
                                             )}
+
                                         </div>
                                     </div>
                                 </div>

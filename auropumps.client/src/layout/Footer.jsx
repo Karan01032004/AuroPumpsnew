@@ -28,96 +28,98 @@ const Footer = () => {
                 <div className="text-center lg:text-left text-[12px] lg:text-sm text-white/90 leading-relaxed space-y-2 max-w-3xl">
 
                     {/* ADDRESS */}
-                    <p>
-                        {/* Desktop */}
-                        <span className="hidden lg:inline">
-                            WORKS: 104/5/6, G.I.D.C., Palej - 392220, Bharuch, Gujarat, India
-                        </span>
 
-                        {/* Mobile */}
-                        <span className="lg:hidden font-semibold">WORKS:</span>
-                        <span className="lg:hidden block ">
-                            104/5/6, G.I.D.C., Palej - 392220<br />
-                            Bharuch, Gujarat, India
+                    <p>
+                        <span className="text-sm max-[991px]:text-[12px]">
+                            <span className="max-[991px]:font-semibold">
+                                WORKS:{" "}
+                            </span>
+                            <br className="max-[991px]:block lg:hidden" />
+                            104/5/6, G.I.D.C., Palej - 392220,{" "}
+                            <br className="max-[991px]:block lg:hidden" />
+                            Bharuch
+                                , Gujarat, India
                         </span>
                     </p>
 
-                    <p>
-                        {/* Desktop */}
-                        <span className="hidden lg:inline text-sm">
-                            CORPORATE OFFICE: 309 Nilamber Primero, Vasna - Bhayli Road, Vadodara - 391410, Gujarat, India
-                        </span>
 
-                        {/* Mobile */}
-                        <span className="lg:hidden font-semibold">CORPORATE OFFICE:</span>
-                        <span className="lg:hidden block">
-                            309 Nilamber Primero<br />
-                            Vasna - Bhayli Road<br />
+                    <p>
+                        <span className="text-sm max-[991px]:text-[12px]">
+                            <span className="max-[991px]:font-semibold">
+                                CORPORATE OFFICE: {" "}
+                            </span>
+                            <br className="max-[991px]:block lg:hidden" />
+                            309 Nilamber Primero, {" "}
+                            <br className="max-[991px]:block lg:hidden" />
+                            Vasna - Bhayli Road, {" "}
+                            <br className="max-[991px]:block lg:hidden" />
                             Vadodara - 391410
+                            <span className="hidden min-[992px]:inline">
+                                , Gujarat, India
+                            </span>
                         </span>
+                       
                     </p>
 
                     {/* PHONE */}
-                    <div className="flex flex-col lg:flex-row justify-center lg:justify-start items-center gap-1 lg:gap-3 text-white/80 text-[12px] lg:text-sm">
 
-                        {/* Desktop single icon */}
-                        <div className="hidden lg:flex items-center gap-2">
+                    <div className="flex flex-col min-[992px]:flex-row justify-center min-[992px]:justify-start items-center min-[992px]:items-center gap-1 min-[992px]:gap-3 text-white/80 text-[12px] min-[992px]:text-sm">
+
+                        {/* Desktop: Single phone icon */}
+                        <div className="hidden min-[992px]:flex items-center gap-2">
                             <FaPhoneAlt size={14} />
                         </div>
 
-                        {/* Mobile items (each with icon) */}
-                        <div className="flex items-center gap-2 lg:hidden">
-                            <FaPhoneAlt size={12} />
-                            <a href="tel:+919227227768">+91 92272 27768</a>
+                        {/* First phone number */}
+                        <div className="flex items-center gap-2 min-[992px]:gap-0">
+                            <FaPhoneAlt size={12} className="min-[992px]:hidden" />
+                            <a href="tel:+919227227768" className="hover:text-white">
+                                +91 92272 27768
+                            </a>
                         </div>
 
-                        {/* Desktop item */}
-                        <a href="tel:+919227227768" className="hidden lg:inline hover:text-white">
-                            +91 92272 27768
-                        </a>
+                        <span className="hidden min-[992px]:inline">|</span>
 
-                        <span className="hidden lg:inline">|</span>
-
-                        <div className="flex items-center gap-2 lg:hidden">
-                            <FaPhoneAlt size={12} />
-                            <a href="tel:+918866927768">+91 88669 27768</a>
+                        {/* Second phone number */}
+                        <div className="flex items-center gap-2 min-[992px]:gap-0">
+                            <FaPhoneAlt size={12} className="min-[992px]:hidden" />
+                            <a href="tel:+918866927768" className="hover:text-white">
+                                +91 88669 27768
+                            </a>
                         </div>
 
-                        <a href="tel:+918866927768" className="hidden lg:inline hover:text-white">
-                            +91 88669 27768
-                        </a>
+                        <span className="hidden min-[992px]:inline">|</span>
 
-                        <span className="hidden lg:inline">|</span>
-
-                        <div className="flex items-center gap-2 lg:hidden">
-                            <FaPhoneAlt size={12} />
-                            <a href="tel:+919727955542">+91 97279 55542</a>
+                        {/* Third phone number */}
+                        <div className="flex items-center gap-2 min-[992px]:gap-0">
+                            <FaPhoneAlt size={12} className="min-[992px]:hidden" />
+                            <a href="tel:+919727955542" className="hover:text-white">
+                                +91 97279 55542
+                            </a>
                         </div>
-
-                        <a href="tel:+919727955542" className="hidden lg:inline hover:text-white">
-                            +91 97279 55542
-                        </a>
 
                     </div>
 
+
                     {/* EMAIL */}
-                    <div className="flex flex-col lg:flex-row justify-center lg:justify-start items-center gap-1 lg:gap-3 text-white/80 text-xs lg:text-sm">
+                    <div className="flex flex-col min-[992px]:flex-row justify-center min-[992px]:justify-start items-center gap-1 min-[992px]:gap-3 text-white/80 text-[12px] min-[992px]:text-sm">
 
                         {/* Desktop single icon */}
-                        <div className="hidden lg:flex items-center gap-2">
+                        <div className="hidden min-[992px]:flex items-center gap-2">
                             <FaEnvelope size={14} />
                         </div>
 
-                        {/* Mobile */}
-                        <div className="flex items-center gap-2 lg:hidden">
-                            <FaEnvelope size={12} />
-                            <a href="mailto:sales@auropumps.com">sales@auropumps.com</a>
-                        </div>
+                        {/* Email address - Mobile and Desktop */}
+                        <div className="flex items-center gap-2 min-[992px]:gap-0">
+                            <FaEnvelope size={12} className="min-[992px]:hidden" />
 
-                        {/* Desktop */}
-                        <a href="mailto:sales@auropumps.com" className="hidden lg:inline hover:text-white">
-                            sales@auropumps.com
-                        </a>
+                            <a
+                                href="mailto:sales@auropumps.com"
+                                className="hover:text-white"
+                            >
+                                sales@auropumps.com
+                            </a>
+                        </div>
 
                         {/*<span className="hidden lg:inline">|</span>*/}
 

@@ -83,6 +83,34 @@ function ProductContent({ product, categoryTitle }) {
 
     if (!product) return null;
 
+    const isVideoPath = (path = "") =>
+        /\.(mp4|webm|ogg|mov|m4v)(?:$|[?#])/i.test(path);
+
+    const mediaList = [product.image, product.image2].filter(Boolean);
+
+    const displayMedia =
+        mediaList.find((media) => isVideoPath(media)) ||
+        mediaList[0];
+
+    const posterMedia = mediaList.find(
+        (media) => media !== displayMedia && !isVideoPath(media)
+    );
+
+    const getMediaUrl = (path) => {
+        if (!path) return "";
+
+        if (/^https?:\/\//i.test(path)) {
+            return path;
+        }
+
+        return `${IMAGE_BASE_URL.replace(/\/$/, "")}/${path.replace(/^\/+/, "")}`;
+    };
+
+    const mediaUrl = getMediaUrl(displayMedia);
+    const posterUrl = getMediaUrl(posterMedia);
+
+    const isVideo = isVideoPath(displayMedia);
+
     const applications =
         product.applicationtags
             ?.split(",")
@@ -192,22 +220,44 @@ function ProductContent({ product, categoryTitle }) {
                         )}
 
                         <div className="flex items-center justify-center h-[355px] bg-white rounded-xl">
-                            {product.image &&
-                                product.image.toLowerCase().endsWith(".mp4") ? (
-                                <video
-                                    src={`${IMAGE_BASE_URL}${product.image}`}
-                                    className="max-h-full max-w-full object-contain"
-                                    autoPlay
-                                    muted
-                                    loop
-                                    playsInline
-                                />
+                            {displayMedia ? (
+                                isVideo ? (
+
+                                    <video
+                                        key={mediaUrl}
+                                        src={mediaUrl}
+                                        poster={posterUrl || undefined}
+                                        className="max-h-full max-w-full object-contain"
+                                        autoPlay
+                                        muted
+                                        loop
+                                        playsInline
+                                        preload="auto"
+                                        onLoadedData={(e) => {
+                                            e.currentTarget.play().catch((err) => {
+                                                console.warn("Video autoplay failed:", err);
+                                            });
+                                        }}
+                                        onError={(e) => {
+                                            console.error(
+                                                "Product video failed:",
+                                                mediaUrl,
+                                                e.currentTarget.error
+                                            );
+                                        }}
+                                    />
+
+                                ) : (
+                                    <img
+                                        src={mediaUrl}
+                                        alt={product.name}
+                                        className="max-h-full max-w-full object-contain"
+                                    />
+                                )
                             ) : (
-                                <img
-                                    src={`${IMAGE_BASE_URL}${product.image}`}
-                                    alt={product.name}
-                                    className="max-h-full max-w-full object-contain"
-                                />
+                                <p className="text-sm text-gray-400">
+                                    No media available
+                                </p>
                             )}
                         </div>
 

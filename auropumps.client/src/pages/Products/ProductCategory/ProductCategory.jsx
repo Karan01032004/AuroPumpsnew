@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import BannerSection from "../../../components/BannerSection/BannerSection";
 import api, { IMAGE_BASE_URL } from "../../../poweradmin/api/axios";
 import { applySeo } from "../../../utils/seoHead";
+import usePagePreload from "../../../hooks/usePagePreload";
 
 const CATEGORY_META = {
     "vertical-pumps": {
@@ -76,6 +77,8 @@ function ProductCategory() {
     const [category, setCategory] = useState(null);
     const [products, setProducts] = useState([]);
     const [loading, setLoading] = useState(true);
+
+    usePagePreload();
 
     useEffect(() => {
         const fetchCategoryProducts = async () => {

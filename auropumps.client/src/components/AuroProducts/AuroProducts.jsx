@@ -50,7 +50,7 @@ function AuroProducts() {
                 name: data.title,
                 //image: data.image1 || data.image2,
                 image: data.image1 ? data.image1 : data.image2,
-                //image: data.image1,
+                image2: data.image2,
                 pdf: data.catelogue,
                 isFeatured: data.isFeatured,
                 applicationtags: data.applicationtags,

@@ -4,6 +4,7 @@ import AllProductsCatalog from "../../components/AllProductsCatalog/AllProductsC
 import { useParams } from "react-router-dom";
 import { useEffect } from "react";
 import { applySeo } from "../../utils/seoHead";
+import usePagePreload from "../../hooks/usePagePreload";
 
 const PRODUCTS_SEO = {
     title: "Metal & Molten Salt Pump Manufacturers in India",
@@ -27,6 +28,8 @@ function Products() {
             applySeo(PRODUCTS_SEO);
         }
     }, [isDetailView]);
+
+    usePagePreload();
 
     useEffect(() => {
         if (isDetailView) return;

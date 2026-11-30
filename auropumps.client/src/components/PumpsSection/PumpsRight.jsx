@@ -162,37 +162,92 @@ const PumpsRight = () => {
                             transform: `translateX(-${currentIndex * (100 / itemsPerView)}%)`,
                         }}
                     >
+
                         {extendedProducts.map((product, index) => {
-                            const displayMedia = product.image || product.image2;
-                            const isVideo = displayMedia?.toLowerCase().endsWith(".mp4");
+                            const isVideoPath = (path = "") =>
+                                /\.(mp4|webm|ogg|mov|m4v)(?:$|[?#])/i.test(path);
+
+                            // Check both backend media fields
+                            const mediaList = [product.image, product.image2].filter(Boolean);
+
+                            // Prefer video if backend has added one
+                            const displayMedia =
+                                mediaList.find((media) => isVideoPath(media)) ||
+                                mediaList[0];
+
+                            // Use the other image as a poster if available
+                            const posterMedia = mediaList.find(
+                                (media) => media !== displayMedia && !isVideoPath(media)
+                            );
+
+                            const isVideo = isVideoPath(displayMedia);
+
+                            const getMediaUrl = (path) => {
+                                if (!path) return "";
+
+                                if (/^https?:\/\//i.test(path)) {
+                                    return path;
+                                }
+
+                                return `${IMAGE_BASE_URL.replace(/\/$/, "")}/${path.replace(/^\/+/, "")}`;
+                            };
+
+                            const mediaUrl = getMediaUrl(displayMedia);
+                            const posterUrl = getMediaUrl(posterMedia);
 
                             return (
                                 <div
-                                    key={index}
+                                    key={`${product.id || product.slug || index}-${index}`}
                                     className="flex-shrink-0 px-3"
                                     style={{ width: `${100 / itemsPerView}%` }}
                                 >
                                     <div
-                                        onClick={() => navigate(`/metal-pumps-manufacturer-india/${activeCategoryObj?.slug}/${product.slug}`)}
+                                        onClick={() =>
+                                            navigate(
+                                                `/metal-pumps-manufacturer-india/${activeCategoryObj?.slug}/${product.slug}`
+                                            )
+                                        }
                                         className="bg-white rounded-xl shadow-sm p-4 hover:shadow-md transition cursor-pointer h-full grid grid-rows-[208px_auto]"
                                     >
-                                        {/* Fixed-height image area — always same size */}
                                         <div className="w-full h-52 flex items-center justify-center overflow-hidden rounded-lg bg-white">
                                             {displayMedia ? (
                                                 isVideo ? (
                                                     <video
-                                                        src={`${IMAGE_BASE_URL}${displayMedia}`}
+                                                        key={mediaUrl}
+                                                        src={mediaUrl}
+                                                        poster={posterUrl || undefined}
                                                         className="w-full h-full object-contain"
                                                         autoPlay
                                                         muted
                                                         loop
                                                         playsInline
+                                                        preload="auto"
+                                                        onLoadedData={(e) => {
+                                                            e.currentTarget
+                                                                .play()
+                                                                .catch((err) => {
+                                                                    console.warn(
+                                                                        "Video autoplay failed:",
+                                                                        mediaUrl,
+                                                                        err
+                                                                    );
+                                                                });
+                                                        }}
+                                                        onError={(e) => {
+                                                            console.error(
+                                                                "Video failed to load:",
+                                                                mediaUrl,
+                                                                e.currentTarget.error
+                                                            );
+                                                        }}
                                                     />
                                                 ) : (
                                                     <img
-                                                        src={`${IMAGE_BASE_URL}${displayMedia}`}
+                                                        src={mediaUrl}
                                                         alt={product.name || product.title}
                                                         className="w-full h-full object-contain"
+                                                        loading={index < itemsPerView ? "eager" : "lazy"}
+                                                        decoding="async"
                                                     />
                                                 )
                                             ) : (
@@ -202,7 +257,6 @@ const PumpsRight = () => {
                                             )}
                                         </div>
 
-                                        {/* Title always pinned to bottom */}
                                         <h4 className="mt-4 border-t border-gray-200 pt-3 text-sm font-semibold text-secondary text-center leading-snug">
                                             {product.name || product.title}
                                         </h4>

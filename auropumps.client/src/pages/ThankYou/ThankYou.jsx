@@ -35,9 +35,9 @@ function ThankYou() {
                 <div className="bg-white rounded-2xl border border-gray-200 w-full max-w-2xl text-center px-6 sm:px-12 py-12 sm:py-16 shadow-sm">
 
                     {/* Heading */}
-                    <h1 className="text-2xl sm:text-3xl md:text-3xl font-semibold text-gray-444444 leading-tight mb-6">
+                    <h2 className="text-2xl sm:text-3xl md:text-3xl font-semibold text-gray-444444 leading-tight mb-6">
                         Thank you for getting in touch!
-                    </h1>
+                    </h2>
 
                     {/* Message */}
                     <div className="space-y-3 text-gray-444444 text-sm sm:text-base md:text-lg">
@@ -51,9 +51,9 @@ function ThankYou() {
                     </div>
 
                     {/* Company */}
-                    <h2 className="mt-10 text-lg sm:text-xl md:text-2xl font-semibold text-primary">
+                    <h3 className="mt-10 text-lg sm:text-xl md:text-2xl font-semibold text-primary">
                         - Auro Pumps
-                    </h2>
+                    </h3>
 
                 </div>
             </section>

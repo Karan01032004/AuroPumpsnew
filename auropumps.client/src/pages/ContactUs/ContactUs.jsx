@@ -1,6 +1,7 @@
 import BannerSection from "../../components/BannerSection/BannerSection";
 import ContactSection from "../../components/ContactSection/ContactSection";
 import { applySeo } from "../../utils/seoHead";
+import usePagePreload from "../../hooks/usePagePreload";
 import { useEffect } from "react";
 const HOME_SEO = {
     title: "Molten Metal & Salt Pump Manufacturer in India",
@@ -14,6 +15,9 @@ function ContactUs() {
     useEffect(() => {
         applySeo(HOME_SEO);
     }, []);
+
+    usePagePreload();
+
   return (
       <>
             

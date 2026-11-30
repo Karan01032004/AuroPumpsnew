@@ -13,13 +13,13 @@ const bannerData = [
         description:
             "We specialise in pumping high-temperature critical applications like molten metals, molten salts, molten sulfur, and hot oils and thermic fluids - with proven capabilities up to 900\u00B0C.",
     },
-    {
-        id: 3,
-        image: `${import.meta.env.BASE_URL}assets/images/home-banner-3.png`,
-        title: "Engineered For\nMaximum Performance",
-        description:
-            "Customized Pumping Solutions, Powered by Decades of Expertise",
-    },
+    //{
+    //    id: 3,
+    //    image: `${import.meta.env.BASE_URL}assets/images/home-banner-3.png`,
+    //    title: "Engineered For\nMaximum Performance",
+    //    description:
+    //        "Customized Pumping Solutions, Powered by Decades of Expertise",
+    //},
     {
         id: 4,
         image: `${import.meta.env.BASE_URL}assets/images/home-banner-5.png`,

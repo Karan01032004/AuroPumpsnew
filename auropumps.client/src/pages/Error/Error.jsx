@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import BannerSection from "../../components/BannerSection/BannerSection";
 import { Link } from "react-router-dom";
 import { applySeo } from "../../utils/seoHead";
+import usePagePreload from "../../hooks/usePagePreload";
 
 const ERROR_SEO = {
     title: "Page Not Found (404) | Auro Pumps",
@@ -16,6 +17,8 @@ function Error() {
     useEffect(() => {
         applySeo(ERROR_SEO);
     }, []);
+
+    usePagePreload();
 
   return (
       <>

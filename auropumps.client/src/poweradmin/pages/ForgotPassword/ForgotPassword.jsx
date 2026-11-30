@@ -32,12 +32,12 @@ const ForgotPassword = () => {
                     </div>
 
                     {/* Title */}
-                    <h2
+                    <h1
                         className="text-center text-2xl font-medium mb-2
                         text-blue-800 dark:text-white"
                     >
                         Forgot Password
-                    </h2>
+                    </h1>
 
                     {/* Subtitle */}
                     <p className="text-center text-sm text-gray-500 dark:text-gray-400 mb-6">
