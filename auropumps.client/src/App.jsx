@@ -1,5 +1,11 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
-import { useEffect, useState } from "react";
+import {
+    useEffect,
+    useState,
+    useLayoutEffect,
+} from "react";
+
+import { useLocation } from "react-router-dom";
 import AppLayout from "./layout/AppLayout";
 import Home from "./pages/Home/Home";
 import ContactUs from "./pages/ContactUs/ContactUs";
@@ -45,24 +51,151 @@ import ViewProductCategory from "./poweradmin/pages/ProductManagement/ViewCatego
 import ClientsPage from "./pages/ClientsPage/ClientsPage";
 import PdfInquiryDetails from "./poweradmin/pages/InquiryManagement/PdfInquiryDetails";
 import ProductCategory from "./pages/Products/ProductCategory/ProductCategory";
+
+
+function RouteLoaderWatcher({
+    setShowLoader,
+    setLoaderExit,
+}) {
+    const location = useLocation();
+
+    useLayoutEffect(() => {
+        let handled = false;
+        let minimumTimer;
+        let removeTimer;
+        let maxTimer;
+
+        const startTime = Date.now();
+
+        // Show loader whenever the route changes
+        setShowLoader(true);
+        setLoaderExit(false);
+
+        window.__APP_CRITICAL_READY__ = false;
+
+        const hideLoader = () => {
+            if (handled) return;
+
+            handled = true;
+
+            const elapsed = Date.now() - startTime;
+            const remaining = Math.max(0, 700 - elapsed);
+
+            minimumTimer = window.setTimeout(() => {
+                setLoaderExit(true);
+
+                removeTimer = window.setTimeout(() => {
+                    setShowLoader(false);
+                }, 650);
+            }, remaining);
+        };
+
+        window.addEventListener(
+            "app:critical-content-ready",
+            hideLoader
+        );
+
+        // Handle readiness if the page finished very quickly
+        if (window.__APP_CRITICAL_READY__) {
+            hideLoader();
+        }
+
+        // Safety limit: loader starts exiting after 2.5 seconds
+        maxTimer = window.setTimeout(() => {
+            hideLoader();
+        }, 2500);
+
+        return () => {
+            window.removeEventListener(
+                "app:critical-content-ready",
+                hideLoader
+            );
+
+            clearTimeout(minimumTimer);
+            clearTimeout(removeTimer);
+            clearTimeout(maxTimer);
+        };
+    }, [location.pathname, setShowLoader, setLoaderExit]);
+
+    return null;
+}
+
+
 function App() {
     const [showLoader, setShowLoader] = useState(true);
     const [loaderExit, setLoaderExit] = useState(false);
 
-    useEffect(() => {
-        const startExit = window.setTimeout(() => {
-            setLoaderExit(true);
-        }, 2100);
+    //useEffect(() => {
+    //    const startExit = window.setTimeout(() => {
+    //        setLoaderExit(true);
+    //    }, 2100);
 
-        const hideLoader = window.setTimeout(() => {
-            setShowLoader(false);
-        }, 2750);
+    //    const hideLoader = window.setTimeout(() => {
+    //        setShowLoader(false);
+    //    }, 2750);
 
-        return () => {
-            window.clearTimeout(startExit);
-            window.clearTimeout(hideLoader);
-        };
-    }, []);
+    //    return () => {
+    //        window.clearTimeout(startExit);
+    //        window.clearTimeout(hideLoader);
+    //    };
+    //}, []);
+
+
+
+    //useEffect(() => {
+    //    const MIN_LOADER_TIME = 700;
+    //    const MAX_LOADER_TIME = 2500;
+    //    const FADE_DURATION = 650;
+
+    //    const startTime = Date.now();
+    //    let minimumTimer;
+    //    let removeTimer;
+    //    let handled = false;
+
+    //    const hideLoader = () => {
+    //        if (handled) return;
+    //        handled = true;
+
+    //        const elapsed = Date.now() - startTime;
+    //        const remaining = Math.max(0, MIN_LOADER_TIME - elapsed);
+
+    //        minimumTimer = window.setTimeout(() => {
+    //            setLoaderExit(true);
+
+    //            removeTimer = window.setTimeout(() => {
+    //                setShowLoader(false);
+    //            }, FADE_DURATION);
+    //        }, remaining);
+    //    };
+
+    //    window.addEventListener(
+    //        "app:critical-content-ready",
+    //        hideLoader
+    //    );
+
+    //    // If Home is already ready before this listener is registered
+    //    if (window.__APP_CRITICAL_READY__) {
+    //        hideLoader();
+    //    }
+
+    //    // Maximum loader time: 2.5 seconds
+    //    const maxTimer = window.setTimeout(() => {
+    //        hideLoader();
+    //    }, MAX_LOADER_TIME);
+
+    //    return () => {
+    //        window.removeEventListener(
+    //            "app:critical-content-ready",
+    //            hideLoader
+    //        );
+
+    //        window.clearTimeout(maxTimer);
+    //        window.clearTimeout(minimumTimer);
+    //        window.clearTimeout(removeTimer);
+    //    };
+    //}, []);
+
+
 
     //useEffect(() => {
 
@@ -157,96 +290,86 @@ function App() {
             )}
 
             <BrowserRouter basename="/">
+                <RouteLoaderWatcher
+                    setShowLoader={setShowLoader}
+                    setLoaderExit={setLoaderExit}
+                />
                 <ScrollToTop />
                 <ScrollToHash />
-                <Routes>
-                    {/* Layout Route */}
-                    <Route element={<AppLayout />}>
-                        <Route path="/" element={<Home />} />
-                        <Route path="contact-us-for-molten-metal-pumps" element={<ContactUs />} />
-                        <Route path="about-molten-salt-pump-manufacturer" element={<Company />} />
-                        <Route path="clients" element={<ClientsPage />} />
-                        <Route path="industrial-pump-applications" element={<Application />} />
-                        <Route path="industrial-pump-applications/:categoryId" element={<Application />} />
-                        <Route path="metal-pumps-manufacturer-india" element={<Products />} />
-                        {/*<Route path="products/:id" element={<Products />} />*/}
-                        {/*<Route path="/products/:categorySlug/:productSlug" element={<Products />} />*/}
-
-                        <Route
-                            path="/products/:categorySlug"
-                            element={<ProductCategory />}
-                        />
-
-                        <Route path="/metal-pumps-manufacturer-india/:productSlug" element={<Products />} />
-                        <Route path="/metal-pumps-manufacturer-india/:categorySlug/:productSlug" element={<Products />} />
-                        <Route
-                            path="/faq"
-                            element={<FAQ />}
-                        />
-                        <Route
-                            path="/thank-you"
-                            element={<ThankYou />}
-                        />
-                        <Route
-                            path="/sitemap"
-                            element={<SiteMap />}
-                        />
-                        <Route
-                            path="*" 
-                            element={<Error />}
-                        />
-                    </Route>
-                </Routes>
-
                 <ThemeProvider>
                     <Toaster position="top-right" reverseOrder={false} />
                     <Routes>
-                        <Route path="signin" element={<SignIn />} />
+                        {/* Public Layout Routes */}
+                        <Route element={<AppLayout />}>
+                            <Route path="/" element={<Home />} />
+                            <Route path="contact-us-for-molten-metal-pumps" element={<ContactUs />} />
+                            <Route path="about-molten-salt-pump-manufacturer" element={<Company />} />
+                            <Route path="clients" element={<ClientsPage />} />
+                            <Route path="industrial-pump-applications" element={<Application />} />
+                            <Route path="industrial-pump-applications/:categoryId" element={<Application />} />
+                            <Route path="metal-pumps-manufacturer-india" element={<Products />} />
+                            <Route path="/products/:categorySlug" element={<ProductCategory />} />
+                            <Route path="/metal-pumps-manufacturer-india/:productSlug" element={<Products />} />
+                            <Route path="/metal-pumps-manufacturer-india/:categorySlug/:productSlug" element={<Products />} />
+                            <Route path="/thank-you" element={<ThankYou />} />
+                            <Route path="/sitemap" element={<SiteMap />} />
+                            <Route path="/faq" element={<FAQ />} />
+                        </Route>
+
+                        {/* Auth Routes */}
+                        <Route path="/signin" element={<SignIn />} />
                         <Route path="/forgot-password" element={<ForgotPassword />} />
                         <Route path="/verify-otp" element={<OtpVerify />} />
+
+                        {/* Poweradmin Protected Routes */}
                         <Route
                             path="/poweradmin"
-                            element={
-                                <ProtectedRoute>
-                                    <PoweradminLayout />
-                                </ProtectedRoute>
-                            }
-                        >
-                            <Route path="dashboard" element={<Dashboard />} />
-                            <Route path="inquiry" element={<InquiryTable />} />
-                            <Route path="pdf-inquiry" element={<PdfInquiryTable />} />
-                            <Route path="page-content" element={<PageContentTable />} />
-                            <Route path="add-product" element={<AddProduct />} />
-                            <Route path="add-application" element={<AddApplication />} />
-                            <Route path="view-product" element={<ViewProduct />} />
-                            <Route path="view-Application" element={<ViewApplication />} />
+                        element={
+                            <ProtectedRoute>
+                                <PoweradminLayout />
+                            </ProtectedRoute>
+                        }
+                >
+                        <Route path="dashboard" element={<Dashboard />} />
+                        <Route path="inquiry" element={<InquiryTable />} />
+                        <Route path="pdf-inquiry" element={<PdfInquiryTable />} />
+                        <Route path="page-content" element={<PageContentTable />} />
+                        <Route path="add-product" element={<AddProduct />} />
+                        <Route path="add-application" element={<AddApplication />} />
+                        <Route path="view-product" element={<ViewProduct />} />
+                        <Route path="view-Application" element={<ViewApplication />} />
 
-                            <Route path="add-category" element={<AddCategory />} />
-                            <Route path="Addimagegallery" element={<AddImageGallery />} />
-                            <Route path="Viewimagegallery" element={<Viewimagegallery />} />
-                            <Route path="view-category" element={<ViewCategory />} />
-                            <Route path="view-inquiry/:id" element={<InquiryDetails />} />
-                            <Route path="view-pdfinquiry/:id" element={<PdfInquiryDetails />} />
-                            <Route path="edit-category/:id" element={<AddCategory />} />
-                            <Route path="edit-image-gallery/:id" element={<AddImageGallery />} />
-                            <Route path="edit-product/:id" element={<AddProduct />} />
-                            <Route path="edit-application/:id" element={<AddApplication />} />
-                            <Route path="page-content/:id" element={<PageDetailsForm />} />
-                            <Route path="pagecontent/add" element={<PageDetailsForm />} />
-                            <Route path="add-blog" element={<AddBlog />} />
-                            <Route path="view-blog" element={<ViewBlog />} />
-                            <Route path="add-Productcategory" element={<AddProductCategory />} />
-                            <Route path="edit-Productcategory/:id" element={<AddProductCategory />} />
-                            <Route path="view-Productcategory" element={<ViewProductCategory />} />
-                            <Route path="banner" element={<BannerManagement />}>
-                                <Route index element={<BannerTable />} />
-                                <Route path="add" element={<BannerForm />} />
-                                <Route path="edit/:id" element={<BannerForm />} />
-                            </Route>
+                        <Route path="add-category" element={<AddCategory />} />
+                        <Route path="Addimagegallery" element={<AddImageGallery />} />
+                        <Route path="Viewimagegallery" element={<Viewimagegallery />} />
+                        <Route path="view-category" element={<ViewCategory />} />
+                        <Route path="view-inquiry/:id" element={<InquiryDetails />} />
+                        <Route path="view-pdfinquiry/:id" element={<PdfInquiryDetails />} />
+                        <Route path="edit-category/:id" element={<AddCategory />} />
+                        <Route path="edit-image-gallery/:id" element={<AddImageGallery />} />
+                        <Route path="edit-product/:id" element={<AddProduct />} />
+                        <Route path="edit-application/:id" element={<AddApplication />} />
+                        <Route path="page-content/:id" element={<PageDetailsForm />} />
+                        <Route path="pagecontent/add" element={<PageDetailsForm />} />
+                        <Route path="add-blog" element={<AddBlog />} />
+                        <Route path="view-blog" element={<ViewBlog />} />
+                        <Route path="add-Productcategory" element={<AddProductCategory />} />
+                        <Route path="edit-Productcategory/:id" element={<AddProductCategory />} />
+                        <Route path="view-Productcategory" element={<ViewProductCategory />} />
+                        <Route path="banner" element={<BannerManagement />}>
+                            <Route index element={<BannerTable />} />
+                            <Route path="add" element={<BannerForm />} />
+                            <Route path="edit/:id" element={<BannerForm />} />
                         </Route>
-                    </Routes>
-                </ThemeProvider>
-            </BrowserRouter>
+                    </Route>
+
+                    {/* 404 Catch-All Route (Must be last) */}
+                    <Route element={<AppLayout />}>
+                        <Route path="*" element={<Error />} />
+                    </Route>
+                </Routes>
+            </ThemeProvider>
+        </BrowserRouter >
         </>
     );
 }

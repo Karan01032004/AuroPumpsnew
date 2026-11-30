@@ -2,6 +2,7 @@ import BannerSection from "../../components/BannerSection/BannerSection";
 import CompanyIntro from "../../components/CompanyPage/CompanyIntro";
 import Infrastructure from "../../components/CompanyPage/Infrastructure";
 import IndustryTimeline from "../../components/CompanyPage/IndustryTimeline";
+import usePagePreload from "../../hooks/usePagePreload";
 import { useEffect } from "react";
 import { applySeo } from "../../utils/seoHead";
 const HOME_SEO = {
@@ -16,6 +17,9 @@ function Company() {
     useEffect(() => {
         applySeo(HOME_SEO);
     }, []);
+
+    usePagePreload();
+
   return (
       <> 
 

@@ -6,11 +6,11 @@ import clientsData from "../../data/clientsData";
 import { applySeo } from "../../utils/seoHead";
 
 const CLIENTS_SEO = {
-    title: "Pump Manufacturer in India Auro Pumps",
+    title: "Pump Manufacturer in India | Auro Pumps",
     description:
-        "See the steel, galvanizing, chemical, solar & petrochemical companies across India and abroad that rely on Auro Pumps for molten salt & metal pumps.",
+        "Explore Auro Pumps' valued clients across steel, power, chemical, pharmaceutical, fertilizer, engineering and manufacturing industries in India and international markets.",
     keywords:
-        "Auro Pumps clientele, galvalume pump manufacturer clients, molten sulfur pump manufacturer clients, pump manufacturer India clientele, pump manufacturer trusted by steel and chemical companies, industrial pump supplier clientele across India",
+        "Auro Pumps clients, Auro Pumps clientele, industrial pump manufacturer clients, steel industry pump clients, chemical industry pump clients, pharmaceutical pump clients, fertilizer industry pump clients, power industry pump clients, industrial pump supplier clientele across India",
     canonical: "https://auropumps.com/clients",
 };
 

@@ -2,7 +2,7 @@ import { useEffect } from "react";
 import BannerSection from "../../components/BannerSection/BannerSection";
 import { Link } from "react-router-dom";
 import { applySeo } from "../../utils/seoHead";
-
+import usePagePreload from "../../hooks/usePagePreload";
 const SITEMAP_SEO = {
     title: "Sitemap | Auro Pumps",
     description:
@@ -16,6 +16,7 @@ function SiteMap() {
     useEffect(() => {
         applySeo(SITEMAP_SEO);
     }, []);
+    usePagePreload();
   return (
       <>
           <BannerSection

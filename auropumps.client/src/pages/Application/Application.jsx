@@ -4,7 +4,7 @@ import BannerSection from "../../components/BannerSection/BannerSection";
 import AllApplicationsCatalog from "../../components/AllApplicationsCatalog/AllApplicationsCatalog";
 import AuroApplication from "../../components/AuroApplication/AuroApplication";
 import { applySeo } from "../../utils/seoHead";
-
+import usePagePreload from "../../hooks/usePagePreload";
 const APPLICATIONS_SEO = {
     title: "Industrial Pump Applications by Industry",
     description:
@@ -25,6 +25,8 @@ function Application() {
             applySeo(APPLICATIONS_SEO);
         }
     }, [isDetailView]);
+
+    usePagePreload();
 
     return (
         <>

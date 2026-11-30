@@ -1,8 +1,8 @@
-
 import BannerSection from "../../components/BannerSection/BannerSection";
 import FAQAccordion from "../../components/FAQ/FAQ";
 import { useEffect } from "react";
 import { applySeo } from "../../utils/seoHead";
+import usePagePreload from "../../hooks/usePagePreload";
 
 const FAQ_SEO = {
     title: "Frequently Asked Questions | Auro Pumps",
@@ -236,6 +236,8 @@ function FAQ() {
     useEffect(() => {
         applySeo(FAQ_SEO);
     }, []);
+
+    usePagePreload();
 
     useEffect(() => {
         const script = document.createElement("script");
