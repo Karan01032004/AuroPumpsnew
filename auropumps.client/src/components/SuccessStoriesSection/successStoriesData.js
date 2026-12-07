@@ -17,7 +17,7 @@ export const successStoriesData = [
         imagePng: "assets/images/molten-zinc.png",
         alt: "molten zinc galvalume pumps manufacturer",
         description:
-            `MOLTEN ZINC / GALVALUME PUMPS indigenously developed and manufactured by us made from our proprietary and specially engineered materials for pumping molten Zinc / Galvalume at 600${DEG}C. These pumps are designed to withstand some of the harshest pumping environments found across all industries.`,
+            `MOLTEN ZINC / GALVALUME PUMPS indigenously developed and manufactured by us made from our proprietary and specially engineered materials for pumping molten Zinc / Galvalume at 650${DEG}C. These pumps are designed to withstand some of the harshest pumping environments found across all industries.`,
     },
     {
         id: "molten-lead-pumps",
@@ -35,7 +35,7 @@ export const successStoriesData = [
         imagePng: "assets/images/vertical-heavy-slurry-pumps-manufacturer-sucess-story.png",
         alt: "vertical heavy slurry pumps manufacturer",
         description:
-            "VERTICAL HEAVY SLURRY PUMPS specifically engineered and designed to handle to most abrasive, erosive and corrosive slurries. Suitable for handling above 50% slurry concentration and large particle size.",
+            "VERTICAL HEAVY SLURRY PUMPS specifically engineered and Designed for the most abrasive applications. Erosive and corrosive slurries. Suitable for handling above 50% slurry concentration and large particle size.",
     },
     {
         id: "high-temperature-thermic-fluid-pumps",

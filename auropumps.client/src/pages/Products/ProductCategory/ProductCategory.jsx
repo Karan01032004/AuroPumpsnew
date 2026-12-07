@@ -10,7 +10,7 @@ const CATEGORY_META = {
         accent: "VERTICAL PUMPS",
         title: "Vertical Submerged & Cantilever Pumps",
         description:
-            "Auro Pumps engineers heavy-duty vertical pumps designed for reliable liquid transfer from deep sumps, tanks, and pits without priming issues. Available in extended-shaft submerged (ACCV), bearing-free cantilever (ACCV-C), steam-jacketed (ACCV-J), non-metallic (APPV), sealless magnetic drive (ACVMAG), and specialized molten metal configurations (AMZ & AML), our vertical range safely handles corrosive acids, abrasive slurries, and extreme high-temperature fluids across chemical, pharmaceutical, and metallurgical industries.",
+            "Auro Pumps manufactures vertical submerged and cantilever pumps for corrosive liquids, abrasive slurries, molten metals and high-temperature industrial applications.",
         keywords:
             "vertical submerged pumps, cantilever pumps, molten metal vertical pumps, steam jacketed vertical pumps, non metallic pumps, sealless magnetic drive vertical pumps, Auro Pumps vertical pumps",
     },
@@ -18,7 +18,7 @@ const CATEGORY_META = {
         accent: "HORIZONTAL PUMPS",
         title: "Horizontal Process & Chemical Pumps",
         description:
-            "Auro Pumps manufactures a versatile portfolio of horizontal centrifugal pumps engineered for continuous, heavy-duty fluid handling across chemical, pharmaceutical, and industrial process plants. Available in back-pull-out end-suction (ACC), steam-jacketed (ACC-J), air- and water-cooled thermic fluid (ACTF & ACCTF), sealless magnetic drive (ACMAG), non-metallic polypropylene (APP), non-clog self-priming (ASP), vertical inline (ACVI), close-coupled (ACM), and high-pressure multistage (PN & VA) configurations, our horizontal range delivers leak-free reliability for corrosive chemicals, high-temperature oils, volatile solvents, and solids-laden effluents.",
+            "Auro Pumps manufactures horizontal centrifugal pumps for chemical, pharmaceutical and industrial applications, handling corrosive and high-temperature fluids.",
         keywords:
             "horizontal process pumps, chemical pumps, end suction centrifugal pumps, steam jacketed pumps, thermic fluid pumps, magnetic drive pumps, polypropylene pumps, self priming pumps, multistage pumps",
     },
@@ -26,7 +26,7 @@ const CATEGORY_META = {
         accent: "MOLTEN METAL EQUIPMENTS",
         title: "Molten Metal Handling Equipment",
         description:
-            "Auro Pumps engineers specialized high-temperature equipment built to withstand the extreme thermal shock, corrosion, and erosion of metallurgical operations. Our comprehensive range—including vertical molten zinc and galvalume pumps (AMZ), molten lead and tin pumps (AML), heavy-duty molten lead agitators (AAG), and pneumatic dross grabbers (ADG)—ensures safe, continuous, and efficient metal transfer, kettle agitation, and dross skimming across continuous galvanizing lines, smelting furnaces, and battery manufacturing plants.",
+            "Auro Pumps supplies molten zinc, lead and tin pumps, agitators and dross grabbers for safe, reliable metal handling in demanding metallurgical industries.",
         keywords:
             "molten metal equipment, molten zinc pumps, galvalume pumps, molten lead pumps, molten tin pumps, molten lead agitators, pneumatic dross grabbers, metallurgical equipment India",
     },
@@ -34,7 +34,7 @@ const CATEGORY_META = {
         accent: "MOLTEN SALT EQUIPMENTS",
         title: "Molten Salt Pumps & Thermal Storage Systems",
         description:
-            "Auro Pumps engineers ultra-high-temperature vertical pumps and integrated thermal systems designed to safely circulate nitrate and chloride molten salts in extreme thermal environments. Our reliable ACCV-C cantilever molten salt pumps and MSL skid-mounted systems provide precise thermal stability and energy storage for concentrated solar power (CSP) plants, chemical reactors, and industrial heating loops.",
+            "Auro Pumps manufactures high-temperature molten salt pumps and thermal storage systems for solar power plants, chemical reactors and industrial heating.",
         keywords:
             "molten salt pumps, thermal storage systems, cantilever molten salt pumps, MSL skid mounted systems, concentrated solar power pumps, molten salt circulation pumps",
     },
@@ -218,9 +218,9 @@ function ProductCategory() {
                             {category?.accent || "Product Category"}
                         </p>
 
-                        <h1 className="mt-3 text-xl sm:text-3xl font-bold text-slate-900 leading-tight">
+                        <h2 className="mt-3 text-xl sm:text-3xl font-bold text-slate-900 leading-tight">
                             {category?.title || "Product Category"}
-                        </h1>
+                        </h2>
 
                         <p className="mt-3 text-sm leading-7 text-slate-600">
                             {category?.description ||

@@ -56,7 +56,7 @@ const AllProductsCatalog = () => {
                     </h2>
                 </div>
                 <p className="mt-5 lg:mt-6 mx-auto text-slate-600 lg:max-w-6xl">
-                    Auro Pumps has engineered and manufactured specialized pumping systems in technical collaboration with Pompe Vergani SpA (Italy). Built in-house at our Palej facility and 100% hydraulically tested prior to dispatch, our product portfolio covers vertical submerged pumps, horizontal chemical pumps, molten metal equipment, and molten salt systems rated for extreme temperatures up to 900&deg;C.
+                    Auro Pumps has engineered and manufactured specialized pumping systems in technical collaboration with Pompe Vergani SpA (Italy). Built in-house at our Palej facility and 100% hydraulically tested prior to dispatch, our product portfolio covers vertical submerged pumps, horizontal chemical pumps, molten metal equipment, and molten salt systems rated for extreme temperatures up to 800&deg;C.
                 </p>
 
                 <div className="mt-5 mx-auto lg:max-w-6xl text-slate-600">
@@ -71,11 +71,11 @@ const AllProductsCatalog = () => {
                         </li>
 
                         <li>
-                            <strong>Horizontal pumps:</strong> thermic fluid (ATCF), magnetic drive (ACMAG), sulphuric acid and caustic soda pumps for process lines.
+                            <strong>Horizontal pumps:</strong> thermic fluid (ACTF), magnetic drive (ACMAG), sulfuric acid and caustic soda pumps for process lines.
                         </li>
 
                         <li>
-                            <strong>Molten metal equipment:</strong> pumps for zinc, galvanum, lead, aluminium and sulphur, used in galvanizing, battery recycling and metal processing.
+                            <strong>Molten metal equipment:</strong> pumps for zinc, galvalume, lead, aluminium and sulfur, used in galvanizing, battery recycling and metal processing.
                         </li>
 
                         <li>

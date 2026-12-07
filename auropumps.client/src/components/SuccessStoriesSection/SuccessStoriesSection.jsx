@@ -19,10 +19,10 @@ const SuccessStoriesSection = () => {
                 {/* Heading */}
                 <div className="relative z-10 mx-auto max-w-3xl text-center">
                     <span className="inline-block rounded-full border border-white/30 bg-white/20 px-4 py-2 text-[11px] tracking-[0.22em] text-white uppercase backdrop-blur-md">
-                        Proven In Critical Applications
+                        Engineered For Critical Applications
                     </span>
                     <h2 className="mt-4 text-xl sm:text-2xl lg:text-3xl font-semibold leading-snug text-white">
-                        Our Success Stories in Critical Applications
+                        Our Specialized Industrial Pump Range
                     </h2>
                 </div>
 

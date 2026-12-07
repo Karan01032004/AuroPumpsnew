@@ -412,7 +412,7 @@ function Error() {
 
                       <h3 className="text-lg font-semibold text-primary mb-1.5">
                           <Link
-                              to="http://auropumps.com/metal-pumps-manufacturer-india/molten-metal-equipments/adg-pneumatic-dross-grabber"
+                              to="https://auropumps.com/metal-pumps-manufacturer-india/molten-metal-equipments/adg-pneumatic-dross-grabber"
                               className="hover:underline"
                           >
                               ADG Pneumatic Dross Grabber
@@ -486,7 +486,7 @@ function Error() {
                       <p className="text-secondary leading-relaxed mb-4">
                           Long-shaft vertical submerged and cantilever pumps engineered
                           to circulate nitrate and chloride molten salts at temperatures
-                          up to 600&deg;C with maximum thermal stability.
+                          up to 800&deg;C with maximum thermal stability.
                       </p>
 
                       <h3 className="text-lg font-semibold text-primary mb-1.5">
@@ -570,7 +570,7 @@ function Error() {
 
                       <h3 className="text-lg font-semibold text-primary mb-1.5">
                           <Link
-                              to="https://auropumps.com/industrial-pump-applications/molten-zinc-galvalum"
+                              to="https://auropumps.com/industrial-pump-applications/molten-zinc-galvalume"
                               className="hover:underline"
                           >
                               Molten Zinc & Galvalume Pumping Solutions
@@ -656,7 +656,7 @@ function Error() {
 
                   <p className="text-secondary leading-relaxed mb-4">
                       See the leading steel, chemical, pharmaceutical, galvanizing,
-                      and energy companies across India and over 30 countries that
+                      and energy companies across India and over 40 countries that
                       trust Auro Pumps for mission-critical fluid handling.
                   </p>
 
@@ -700,7 +700,7 @@ function Error() {
                           </span>
                       </li>
 
-                      <li className="flex items-start gap-4">
+                      <li className="flex items-center gap-4">
 
                           <span className="bg-primary p-2 rounded-full flex-shrink-0">
                               <picture>
@@ -724,13 +724,14 @@ function Error() {
                               >
                                   sales@auropumps.com
                               </a>
-
+                              
+                          {/* 
                               <a
                                   href="mailto:purchase@auropumps.com"
                                   className="hover:text-primary text-secondary"
                               >
                                   purchase@auropumps.com
-                              </a>
+                              </a> */}
                           </div>
 
                       </li>

@@ -9,10 +9,8 @@ const timelineData = [
     },
     {
         year: "1988",
-        description: "Signed technical collaboration with Pompe Vergani SPA of Italy for manufacturing of the entire range of chemical process pumps."
+        description: "Formalized technical collaboration with Pompe Vergani SpA, Italy, for manufacturing the entire range of chemical process pumps."
     },
-
-
 
     {
         year: "1989",
@@ -20,7 +18,7 @@ const timelineData = [
     },
     {
         year: "1990",
-        description: "1st chemical process pump manufactured. Ltd."
+        description: "Manufactured our first chemical process pump."
     },
     {
         year: "1991",
@@ -54,7 +52,7 @@ const timelineData = [
         year: "1998",
         description: (
             <>
-                30 ACCV series vertical pumps supplied to Metrochem Ltd. For 98% sulphuric acid application.
+                30 ACCV series vertical pumps supplied to Metrochem Ltd. For 98% sulfuric acid application.
                 <br />
                 1st Hastelloy-C ACCV series Vertical pump supplied to Sabero Organics Ltd.
                 S316 PN series 10 stage SS316 pumps supplied to ISRO for cryogenic fluid application.
@@ -81,7 +79,7 @@ const timelineData = [
         year: "2001",
         description: (
             <>
-                1st ACCV series Molten Sulphur pump exported to Netherlands.
+                1st ACCV series Molten Sulfur pump exported to Netherlands.
                 <br />
                 7 ACCV series vertical pump sets exported to Netherlands.
             </>
@@ -137,7 +135,7 @@ const timelineData = [
         year: "2012",
         description: (
             <>
-                18 nos. 4000C High temperature high pressure pump sets exported to Saudi Arabia.
+                18 nos.400&deg;C High temperature high pressure pump sets exported to Saudi Arabia.
                 <br />
                 6 nos. Alloy-20 pump sets were supplied to Bhilai Steel Plant.
             </>
@@ -182,7 +180,7 @@ const timelineData = [
                 <br />
                 5nos. ACCV-RL series Vertical Submerged Rubber Lined pumps supplied to Chloro-Alkali industry.
                 <br />
-                2nos. ACCV series Vertical Cantilever Pump supplied or High Slurry content Fly Ash Slurry application.
+                2nos. ACCV series Vertical Cantilever Pump supplied for High Slurry content Fly Ash Slurry application.
             </>
         )
     },
@@ -190,9 +188,9 @@ const timelineData = [
         year: "2016",
         description: (
             <>
-                12nos. ACC series End Suction pumps supplied for Sub Zero applications at -500C for Brine application.
+                12nos.ACC series End Suction pumps supplied for Sub Zero applications at -500&deg;C for Brine application.
                 <br />
-                14nos. ACC-TF Super Critical Thermic Fluid pumps for 4000C exported to Oil Refinery in Saudi Arabia.
+                14nos.ACC-TF Super Critical Thermic Fluid pumps for 400&deg;C exported to Oil Refinery in Saudi Arabia.
                 <br />
                 8nos. ACCV series Vertical Submerged Pumps supplied for Solvent Application.
                 <br />
@@ -254,7 +252,7 @@ const timelineData = [
                 <br />
                 1no. High capacity special alloy 28-2 CrMo construction ACCV series pump supplied for Sulfuric Acid manufacturing plant.
                 <br />
-                8nos. Super Duplex Steel construction ASP series Self Priming pumps supplied to Argo-Chemical industry project in India.
+                8nos. Super Duplex Steel construction ASP series Self Priming pumps supplied to Agro-Chemical industry project in India.
                 <br />
                 20nos. ACC series End Suction pumps supplied to Chemical industry in India.
             </>

@@ -4,7 +4,7 @@ import { applySeo } from "../../utils/seoHead";
 import usePagePreload from "../../hooks/usePagePreload";
 import { useEffect } from "react";
 const HOME_SEO = {
-    title: "Molten Metal & Salt Pump Manufacturer in India",
+    title: "Contact Auro Pumps | Molten Metal & Salt Pump Manufacturer",
     description:
         "Contact Auro Pumps, Palej, Gujarat for molten salt pumps, molten metal pumps, cantilever pumps & magnetic drive pumps manufacturing enquiries.",
     keywords:

@@ -158,7 +158,7 @@ namespace AuroPumps.Server.Middleware
                     homeHtml = InjectSeoMetaAndBody(
                         homeHtml,
                         "Molten Salt Pump & Molten Metal Pump Manufacturers India",
-                        "Auro Pumps manufactures molten salt pumps, molten zinc & lead pumps, vertical submerged, cantilever & magnetic drive pumps since 1984 from Gujarat, India.",
+                        "Auro Pumps manufactures molten salt pumps, molten zinc & lead pumps, vertical submerged & horizontal process pumps since 1984 from Gujarat, India.",
                         "molten salt pumps manufacturers, molten zinc pump manufacturers, molten lead pump manufacturers",
                         "https://auropumps.com/",
                         "",
@@ -311,6 +311,20 @@ namespace AuroPumps.Server.Middleware
                     await context.Response.WriteAsync(injectedHtml);
                     return;
                 }
+            }
+
+            // 4.2 FAQ Route: /faq
+            if (cleanPath.Equals("/faq", StringComparison.OrdinalIgnoreCase))
+            {
+                var title = "Frequently Asked Questions - Auro Pumps";
+                var description = "Frequently asked questions about Auro Pumps, molten salt pumps, molten metal pumps, vertical submerged pumps, and industrial fluid handling solutions.";
+                var canonical = "https://auropumps.com/faq";
+                var injectedHtml = InjectSeoMetaAndBody(baseShell, title, description, "", canonical, "Frequently Asked Questions", $"<h2>{WebUtility.HtmlEncode(title)}</h2><p>{WebUtility.HtmlEncode(description)}</p>");
+
+                context.Response.ContentType = "text/html; charset=utf-8";
+                context.Response.StatusCode = StatusCodes.Status200OK;
+                await context.Response.WriteAsync(injectedHtml);
+                return;
             }
 
             // 5. Admin / Auth SPA Fallback Routes

@@ -277,7 +277,7 @@ function App() {
                         </div>
 
                         <div className="app-loader__text-wrap">
-                            <p className="app-loader__eyebrow">Est in 1984 with technology from Pompe Vergani SpA, Italy</p>
+                            <p className="app-loader__eyebrow">Est. 1984 with technology from Pompe Vergani SpA, Italy</p>
                             <div className="app-loader__title font-rockwell">AURO PUMPS PVT.LTD.</div>
                            
                             <div className="app-loader__pulse-track">
