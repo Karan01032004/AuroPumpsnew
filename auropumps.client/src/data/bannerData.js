@@ -11,7 +11,7 @@ const bannerData = [
         image: `${import.meta.env.BASE_URL}assets/images/home-banner-7.png`,
         title: "Reliable Industrial\nPumping Systems",
         description:
-            "We specialise in pumping high-temperature critical applications like molten metals, molten salts, molten sulfur, and hot oils and thermic fluids - with proven capabilities up to 900\u00B0C.",
+            "We specialise in pumping high-temperature critical applications like molten metals, molten salts, hot oils and thermic fluids - with proven capabilities up to 800\u00B0C.",
     },
     //{
     //    id: 3,

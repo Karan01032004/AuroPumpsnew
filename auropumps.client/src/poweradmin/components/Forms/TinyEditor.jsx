@@ -8,7 +8,7 @@ const TinyEditor = ({ value, onChange }) => {
     return (
         <Editor
             key={theme} // 🔥 re-mount on toggle
-            apiKey="3uc2a3cd1cu3wmf2pun16agsk8ilrfbwp9kw3xuqxaqz5yya"
+            apiKey="tcdpx60wfhejpe11xhjo6zhf8ssufg7th54sq9xxjbb9wvbi"
             value={value}
             init={{
                 height: 250,

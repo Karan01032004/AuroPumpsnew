@@ -6,7 +6,7 @@ import clientsData from "../../data/clientsData";
 import { applySeo } from "../../utils/seoHead";
 
 const CLIENTS_SEO = {
-    title: "Pump Manufacturer in India | Auro Pumps",
+    title: "Our Clients | Industrial Pump Manufacturer in India - Auro Pumps",
     description:
         "Explore Auro Pumps' valued clients across steel, power, chemical, pharmaceutical, fertilizer, engineering and manufacturing industries in India and international markets.",
     keywords:
@@ -34,9 +34,9 @@ function ClientsPage() {
                             Trusted Worldwide
                         </span>
 
-                        <h1 className="mt-5 text-3xl sm:text-4xl font-bold text-slate-900 leading-tight">
+                        <h2 className="mt-5 text-3xl sm:text-4xl font-bold text-slate-900 leading-tight">
                         Our Valued Clients
-                    </h1>
+                    </h2>
 
                     <p className="mt-4 text-base leading-7 text-slate-600 md:text-lg">
                         We are proud to serve leading companies across steel, power,

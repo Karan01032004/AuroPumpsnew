@@ -233,7 +233,6 @@ const Header = () => {
                     </NavLink>
 
                     {/* DESKTOP NAV */}
-                    {/* DESKTOP NAV */}
                     <nav className="hidden md:flex items-center gap-6">
 
                         {navLinks.map((item, i) => {

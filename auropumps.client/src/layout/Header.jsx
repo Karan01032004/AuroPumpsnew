@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { NavLink, useLocation } from "react-router-dom";
-import { FiChevronDown } from "react-icons/fi";
+import { FiChevronDown, FiMenu, FiX } from "react-icons/fi";
 import api  from "../poweradmin/api/axios";
 
 const Header = () => {
@@ -239,7 +239,7 @@ const Header = () => {
 
                             {/* SUBTITLE */}
                             <span className="hidden lg:block text-slate-900 text-[10px] xl:text-[11px] mt-[5px]">
-                                Est in 1984 with technology from Pompe Vergani SpA, Italy
+                                Est. 1984 with technology from Pompe Vergani SpA, Italy
                             </span>
                         </div>
                     </NavLink>
@@ -639,11 +639,15 @@ const Header = () => {
 
                     </nav>
                     {/* MOBILE BTN */}
+                    {/* MOBILE MENU BUTTON */}
                     <button
+                        type="button"
                         onClick={() => setOpen(true)}
-                        className="md:hidden text-black p-2"
+                        className="md:hidden flex items-center justify-center p-2 text-black hover:text-primary transition"
+                        aria-label="Open mobile menu"
+                        aria-expanded={open}
                     >
-                        ?
+                        <FiMenu size={28} />
                     </button>
                 </div>
             </header>
@@ -670,7 +674,14 @@ const Header = () => {
                     {/* ?? HEADER */}
                     <div className="flex items-center justify-between px-5 py-4 border-b border-white/10 sticky top-0 bg-primary z-10">
                         <span className="font-semibold text-lg">Menu</span>
-                        <button onClick={() => setOpen(false)} className="text-xl">?</button>
+                        <button
+                            type="button"
+                            onClick={closeAllMenus}
+                            className="flex items-center justify-center p-2 text-white hover:text-gray-300 transition"
+                            aria-label="Close mobile menu"
+                        >
+                            <FiX size={26} />
+                        </button>
                     </div>
 
                     {/* ?? SCROLL AREA */}
@@ -683,15 +694,29 @@ const Header = () => {
                                     <div key={i} className="bg-white/5 rounded-xl">
 
                                         {/* TOGGLE */}
-                                        <button
-                                            onClick={() => setMobileProductOpen(!mobileProductOpen)}
-                                            className="w-full flex justify-between items-center px-4 py-3 text-left font-medium"
-                                        >
-                                            Products
-                                            <span className={`transition ${mobileProductOpen ? "rotate-180" : ""}`}>
-                                                <FiChevronDown size={18} />
-                                            </span>
-                                        </button>
+                                        <div className="flex items-center justify-between px-4 py-3">
+                                            <NavLink
+                                                to={item.path}
+                                                onClick={closeAllMenus}
+                                                className="font-medium flex-1"
+                                            >
+                                                Products
+                                            </NavLink>
+
+                                            <button
+                                                type="button"
+                                                onClick={() => setMobileProductOpen((prev) => !prev)}
+                                                className="p-2"
+                                                aria-label="Toggle Products submenu"
+                                                aria-expanded={mobileProductOpen}
+                                            >
+                                                <FiChevronDown
+                                                    size={18}
+                                                    className={`transition-transform duration-300 ${mobileProductOpen ? "rotate-180" : ""
+                                                        }`}
+                                                />
+                                            </button>
+                                        </div>
 
                                         {/* CONTENT */}
                                         <div
@@ -736,18 +761,29 @@ const Header = () => {
                                     <div key={i} className="bg-white/5 rounded-xl">
 
                                         {/* ?? TOGGLE */}
-                                        <button
-                                            onClick={() => setMobileApplicationOpen(!mobileApplicationOpen)}
-                                            className="w-full flex justify-between items-center px-4 py-3 text-left font-medium"
-                                        >
-                                            Applications
-                                            <span
-                                                className={`transition-transform duration-300 ${mobileApplicationOpen ? "rotate-180" : ""
-                                                    }`}
+                                        <div className="flex items-center justify-between px-4 py-3">
+                                            <NavLink
+                                                to={item.path}
+                                                onClick={closeAllMenus}
+                                                className="font-medium flex-1"
                                             >
-                                                <FiChevronDown size={18} />
-                                            </span>
-                                        </button>
+                                                Applications
+                                            </NavLink>
+
+                                            <button
+                                                type="button"
+                                                onClick={() => setMobileApplicationOpen((prev) => !prev)}
+                                                className="p-2"
+                                                aria-label="Toggle Applications submenu"
+                                                aria-expanded={mobileApplicationOpen}
+                                            >
+                                                <FiChevronDown
+                                                    size={18}
+                                                    className={`transition-transform duration-300 ${mobileApplicationOpen ? "rotate-180" : ""
+                                                        }`}
+                                                />
+                                            </button>
+                                        </div>
 
                                         {/* ?? CONTENT */}
                                         <div

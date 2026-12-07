@@ -16,7 +16,7 @@ function IndustryTimeline() {
 
                     {/* Heading */}
                     <h2 className="mt-5 text-xl sm:text-4xl font-bold text-slate-900 leading-tight">
-                        Powering Your Industry 
+                        Powering Your Industry {" "}
                         <span className="block text-primary mt-2">
                             With Our Technology
                         </span>

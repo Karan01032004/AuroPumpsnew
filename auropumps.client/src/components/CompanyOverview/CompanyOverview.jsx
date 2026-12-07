@@ -57,20 +57,24 @@ const CompanyOverview = () => {
 
                         {/* Heading */}
                         <h1 className="mt-5 text-xl sm:text-4xl font-bold text-slate-900 leading-tight">
-                            Decades of Expertise in
+                            Decades of Expertise in {" "}
                             <span className="block text-primary mt-2">
-                                Precision Pumping Solutions
+                                Industrial Pump Manufacturing
                             </span>
                         </h1>
 
 
                         {/* Description */}
                         <p className="mt-6 text-slate-600 text-sm sm:text-base leading-relaxed">
-                            A specialist in critical application pumping, AURO PUMPS has comprehensive knowledge in many specific industrial pumping areas. Established in 1984 in technology transfer from POMPE VERGANI SpA of Italy, the foundation of our extensive product range is based on decades of experience in pump manufacturing, expansive materials know-how and our desire to broaden the horizons of pumping possibilities.
+                            A specialist in critical application pumping, AURO PUMPS has comprehensive
+                            knowledge in many specific industrial pumping areas. Founded in 1984,
+                            with technical collaboration established with POMPE VERGANI SpA of Italy
+                            in 1988, the foundation of our extensive product range is based on decades
+                            of experience in pump manufacturing, expansive materials know-how and our
+                            desire to broaden the horizons of pumping possibilities.
                         </p>
 
 
-                        {/* CTA */}
                         {/* CTA + Certifications */}
                         <div className="mt-8 md:mt-1 flex items-end justify-between gap-4">
                             <ThemeButton

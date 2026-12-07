@@ -2,7 +2,7 @@
   {
     "path": "/",
     "title": "Molten Salt Pump & Molten Metal Pump Manufacturers India",
-    "description": "Auro Pumps manufactures molten salt pumps, molten zinc & lead pumps, vertical submerged, cantilever & magnetic drive pumps since 1984 from Gujarat, India.",
+    "description": "Auro Pumps manufactures molten salt pumps, molten zinc & lead pumps, vertical submerged & horizontal process pumps since 1984 from Gujarat, India.",
     "keywords": "molten salt pumps manufacturers, molten salt system manufacturers, molten zinc pump manufacturers, molten lead pump manufacturers, molten aluminum pump manufacturers, snout pump manufacturers, galvalume pumps manufacturers, vertical submerged pumps manufacturers, non-metallic vertical pumps manufacturers, slurry pumps manufacturers, cantilever pumps manufacturers, magnetic drive pumps manufacturers, pump manufacturers India, extended shaft vertical submerged pump manufacturer in India, sealless magnetic drive pump manufacturer for hazardous chemicals",
     "canonical": "https://auropumps.com/",
     "prerender": true,
@@ -36,6 +36,15 @@
     "sitemap": true
   },
   {
+    "path": "/faq",
+    "title": "Frequently Asked Questions | Auro Pumps",
+    "description": "Find answers to frequently asked questions about Auro Pumps, industrial pumps, molten metal pumps, molten salt pumps, pump specifications, certifications and enquiries.",
+    "keywords": "Auro Pumps FAQ, frequently asked questions Auro Pumps, industrial pump FAQs, vertical pumps, horizontal pumps, molten metal pumps, molten salt pumps, thermic fluid pumps, pump manufacturer India",
+    "canonical": "https://auropumps.com/faq",
+    "prerender": true,
+    "sitemap": true
+  },
+  {
     "path": "/industrial-pump-applications",
     "title": "Industrial Pump Applications by Industry",
     "description": "See how Auro Pumps' molten salt, molten metal & process pumps are engineered for caustic soda, sulfuric acid, solvents & molten sulfur industries.",
@@ -47,7 +56,7 @@
   {
     "path": "/metal-pumps-manufacturer-india",
     "title": "Metal & Molten Salt Pump Manufacturers in India",
-    "description": "Auro Pumps is a leading metal, molten salt & process pumps manufacturer in India, offering vertical, horizontal, magnetic drive & self-priming pump ranges.",
+    "description": "Auro Pumps is a leading metal, molten salt & process pumps manufacturer in India, offering vertical submerged, cantilever, horizontal & molten metal pump ranges.",
     "keywords": "molten salt pumps manufacturers, molten zinc pump manufacturers, molten lead pump manufacturers, magnetic drive pumps manufacturers, vertical submerged pumps manufacturers, cantilever pumps manufacturers, pump manufacturers India, horizontal and vertical process pump manufacturer India, high temperature molten metal pump manufacturer",
     "canonical": "https://auropumps.com/metal-pumps-manufacturer-india",
     "prerender": true,

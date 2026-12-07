@@ -14,7 +14,7 @@ const PumpsLeft = () => {
 
                 {/* Heading */}
                 <h2 className="mt-5 text-xl sm:text-4xl font-bold text-slate-900 leading-tight">
-                    Pumps You Can Trust 
+                    Pumps You Can Trust {" "}
                     <span className="block text-primary mt-2">
                          Proven Performance
                     </span>
@@ -24,7 +24,10 @@ const PumpsLeft = () => {
 
             {/* Content */}
             <p className="mt-4 text-neutral-600 text-sm sm:text-base leading-relaxed">
-                Molten salt pumps manufacturers, Auro Pump delivers high-quality pumps for molten salt applications. Our molten salt system manufacturers ensure robust performance, precision engineering, and long-lasting operation for industrial processes requiring high-temperature handling.
+                Auro Pumps manufactures high-quality molten salt pumps for demanding
+                high-temperature applications. Our pumps are engineered to deliver
+                reliable performance, precision operation, and long-lasting service
+                in industrial processes.
             </p>
 
             {/* CTA */}

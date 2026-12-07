@@ -35,7 +35,7 @@ const Footer = () => {
                                 WORKS:{" "}
                             </span>
                             <br className="max-[991px]:block lg:hidden" />
-                            104/5/6, G.I.D.C., Palej - 392220,{" "}
+                            104/5 & 6, G.I.D.C., Palej - 392220,{" "}
                             <br className="max-[991px]:block lg:hidden" />
                             Bharuch
                                 , Gujarat, India
@@ -143,7 +143,7 @@ const Footer = () => {
                     <a
                         href="https://auropumps.com/assets/pdf/auro-pumps-ce-certificate-md.pdf"
                         target="_blank"
-                        rel="noopener noreferrer"
+                        rel="nofollow noopener noreferrer"
                         aria-label="View CE Certificate"
                     >
                         <picture>
@@ -163,7 +163,7 @@ const Footer = () => {
                     <a
                         href="https://auropumps.com/assets/pdf/auro-pumps-iso-9001-2015-certificate.pdf"
                         target="_blank"
-                        rel="noopener noreferrer"
+                        rel="nofollow noopener noreferrer"
                         aria-label="View ISO 9001:2015 Certificate"
                     >
                         <picture>
@@ -209,7 +209,7 @@ const Footer = () => {
                     <a
                         href="https://www.dotsandcoms.in/auro-pumps-case-study-traditional-to-digital-lead-engine"
                         target="_blank"
-                        rel="noopener noreferrer"
+                        rel="nofollow noopener noreferrer"
                         className="hover:text-white transition"
                     >
                         Dots and Coms
